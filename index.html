@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>kompres.it</title>
+<style>
+/* VOICE: plain, specific, premium and touchable, never corporate
+   IDEA: Purple Gold Glass system recoloured to blue-grey slate and steel: frosted iOS glass over a drifting dark wallpaper
+   PICTURE: the tool itself, source and target glass cards side by side, result HUD band below
+   COLOUR and TYPE: near-black navy ground, slate orbs, steel replaces gold as accent, chrome metallic headings; system font
+   LAYOUT: wordmark, headline, two glass cards, result card, notes; stacks to one column with pinned Convert on phones */
+:root{color-scheme:dark;--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+--bg:#0b0e14;--wall-top:#1b2332;--wall-floor:#05070b;
+--text-1:rgba(255,255,255,.98);--text-2:rgba(230,237,246,.88);--text-3:rgba(192,204,222,.68);
+--glass-top:rgba(255,255,255,.11);--glass-bottom:rgba(255,255,255,.04);--glass-tint:rgba(13,18,27,.55);--glass-stroke:rgba(255,255,255,.14);
+--grey:#8391a8;--grey-light:#c3cedd;--grey-deep:#34404f;--plat-ink:#0e131c;--warn:#ffd27a;
+--plat:linear-gradient(135deg,#FFFFFF 0%,#D2DCEA 38%,#7D8DA7 72%,#E6EDF6 100%);
+--chrome:linear-gradient(175deg,#FFFFFF 0%,#E8EEF6 40%,#ACB9CC 70%,#F1F5FA 100%);
+--steel:linear-gradient(175deg,#F4F7FB 0%,#C2CEDE 30%,#8494AE 58%,#516079 78%,#B6C3D6 100%);
+--spring:cubic-bezier(.32,.72,0,1);--r-lg:28px;--r-md:18px;--r-sm:12px}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--text-2);font:400 16px/1.55 var(--font-sans);letter-spacing:-.011em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wall{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 30% 0%,var(--wall-top),var(--bg) 55%,var(--wall-floor))}
+.wall i{position:absolute;border-radius:50%;filter:blur(80px);animation:drift 40s ease-in-out infinite alternate}
+.wall i:nth-child(1){width:46vw;height:46vw;left:-10vw;top:-12vw;background:rgba(96,120,165,.45);animation-duration:34s}
+.wall i:nth-child(2){width:36vw;height:36vw;right:-8vw;top:18vh;background:rgba(185,205,235,.20);animation-duration:42s}
+.wall i:nth-child(3){width:50vw;height:50vw;left:25vw;bottom:-25vw;background:rgba(62,80,115,.50);animation-duration:46s}
+.wall i:nth-child(4){width:26vw;height:26vw;left:-4vw;bottom:8vh;background:rgba(215,228,248,.12);animation-duration:38s}
+.wall::after{content:"";position:absolute;inset:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes drift{to{transform:translate(6vw,4vh) scale(1.08)}}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:28px;color:var(--text-1);font-weight:700;letter-spacing:-.03em;font-size:19px}
+.icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,#6a7a96 0%,#2a3446 55%,#0c1018 100%);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 14px rgba(0,0,0,.5)}
+.icon svg{width:20px;height:20px}
+h1,h2{margin:0;color:var(--text-1);font-weight:700;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;letter-spacing:-.045em}
+h2{font-size:22px;line-height:1.15;letter-spacing:-.03em}
+h2::after{content:"";display:block;width:64px;height:4px;border-radius:2px;background:var(--plat);margin:10px 0 16px}
+.metal,.metal-k{background:var(--chrome);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#eee;text-shadow:none;filter:drop-shadow(0 2px 5px rgba(3,6,12,.5)) drop-shadow(0 0 20px rgba(3,6,12,.3))}
+.metal-k{background-image:var(--steel)}
+.lede{color:var(--text-2);max-width:60ch;margin:12px 0 0}
+.glass{position:relative;border-radius:var(--r-lg);padding:22px;background:linear-gradient(180deg,var(--glass-top),var(--glass-bottom)),var(--glass-tint);border:1px solid var(--glass-stroke);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.glass.tabs::before,.glass.tabs::after{content:"";position:absolute;width:58px;height:3px;border-radius:2px;background:var(--plat)}
+.glass.tabs::before{top:-1px;left:28px}.glass.tabs::after{bottom:-1px;right:28px}
+.deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:28px}
+@media(max-width:820px){.deck{grid-template-columns:minmax(0,1fr)}}
+.drop{display:grid;place-items:center;text-align:center;min-height:220px;border:1.5px dashed rgba(255,255,255,.22);border-radius:var(--r-md);padding:20px;cursor:pointer;transition:border-color .4s var(--spring),background .4s var(--spring),transform .35s var(--spring)}
+.drop.on,.drop:focus-visible{border-color:var(--grey-light);background:rgba(255,255,255,.06);outline:none}
+.drop:active{transform:scale(.98)}
+.drop b{display:block;color:var(--text-1);font-size:21px;font-weight:700;letter-spacing:-.03em}
+.drop span{color:var(--text-3);font-size:14px}
+video{width:100%;max-height:300px;border-radius:var(--r-md);background:#000;display:block}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:14px}
+.meta div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-sm);padding:10px 12px}
+.meta small{display:block;color:var(--text-3);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.meta strong{color:var(--text-1);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+@media(max-width:1000px){.presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.preset{all:unset;box-sizing:border-box;border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px;transition:background .45s var(--spring),transform .35s var(--spring)}
+.preset b{display:block;color:var(--text-1);font-weight:600;font-size:15px}.preset small{color:var(--text-3);font-size:12px;font-variant-numeric:tabular-nums}
+.preset:active{transform:scale(.96)}
+.preset[aria-pressed=true]{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.1));box-shadow:0 3px 10px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2)}
+.preset:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--grey-light);outline-offset:2px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:480px){.fields{grid-template-columns:minmax(0,1fr)}}
+label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--text-3);display:block}
+select,input{width:100%;font:16px var(--font-sans);min-height:44px;padding:8px 12px;border-radius:var(--r-sm);border:1px solid var(--glass-stroke);background:rgba(0,0,0,.35);color:var(--text-1);margin-top:6px}
+select option{background:#1b2332}
+.note{font-size:14px;margin:14px 0 0;padding:10px 14px;border-radius:var(--r-sm);background:rgba(255,255,255,.06);color:var(--text-2)}
+.note.warn{color:var(--warn);background:rgba(255,210,122,.08)}
+.go{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button.main,button.ghost{font:600 16px var(--font-sans);letter-spacing:-.01em;min-height:50px;padding:0 24px;border-radius:14px;cursor:pointer;transition:transform .35s var(--spring),opacity .3s}
+button.main{border:0;background:var(--plat);color:var(--plat-ink);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+button.main:disabled{opacity:.35;cursor:not-allowed}
+button.ghost{background:linear-gradient(180deg,var(--glass-top),var(--glass-bottom)),var(--glass-tint);border:1px solid var(--glass-stroke);color:var(--text-1)}
+button:active:not(:disabled){transform:scale(.96)}
+.sticky{position:sticky;bottom:0;z-index:5;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:8px}
+.sticky button{width:100%}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:16px 0 8px}
+.bar i{display:block;height:100%;width:0;background:var(--plat);transition:width .3s var(--spring)}
+.big{margin:0;font-size:clamp(40px,7vw,64px);font-weight:700;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.res-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.res-grid{grid-template-columns:minmax(0,1fr)}}
+#status,#saveMsg{color:var(--text-2)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.tips h3{margin:0 0 10px;color:var(--text-1);font-size:17px;font-weight:700;letter-spacing:-.03em}
+.tips ul{list-style:none;margin:0;padding:0}
+.tips li{position:relative;padding-left:20px;margin-bottom:10px;color:var(--text-2);font-size:15px}
+.tips li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--plat);transform:rotate(45deg)}
+.hud{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;z-index:20;min-width:180px;padding:22px 24px;border-radius:22px;text-align:center;color:var(--text-1);font-weight:600;background:rgba(26,33,46,.84);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);border:1px solid var(--glass-stroke);transition:opacity .35s var(--spring),transform .45s var(--spring)}
+.hud.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.hud svg{display:block;margin:0 auto 8px;width:40px;height:40px}
+.foot{color:var(--text-3);font-size:13px;text-align:center;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+@media(max-width:600px){
+ .band{padding:20px 14px}.glass{padding:16px;border-radius:22px}.deck{gap:14px;margin-top:18px}
+ .brand{margin-bottom:18px}h1{font-size:31px}.lede{font-size:15px}h2{font-size:20px}
+ .drop{min-height:150px}.drop b{font-size:19px}
+ .meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ video{max-height:46vh}.go button{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wall" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<section class="band"><div class="wrap">
+  <div class="brand"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#e2e9f3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg></span>kompres.it</div>
+  <h1><span class="metal">Videos that</span> <span class="metal-k">stay sharp</span></h1>
+  <p class="lede">Re-encode your clip to the size, frame rate and bitrate WhatsApp and TikTok expect, so their compression has less to wreck. It all runs in your browser; nothing is uploaded. Keep the screen on while it converts.</p>
+
+  <div class="deck">
+    <div class="glass tabs">
+      <h2>Source</h2>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a video file">
+        <div><b class="dz">Drop a video here</b><span>or tap to choose. MP4, MOV or WebM</span></div>
+      </div>
+      <input type="file" id="file" accept="video/*,.mov,.mp4,.webm,.mkv" hidden>
+      <div id="srcBox" hidden>
+        <video id="srcVid" controls playsinline muted></video>
+        <div class="meta" id="srcMeta"></div>
+        <div class="go"><button class="ghost" id="swap">Choose another file</button></div>
+      </div>
+    </div>
+
+    <div class="glass">
+      <h2>Target</h2>
+      <div class="presets" id="presets" role="group" aria-label="Preset"></div>
+      <div class="fields">
+        <div><label for="res">Long edge</label><select id="res"><option value="1920">1920 (1080p)</option><option value="1280">1280 (720p)</option><option value="854">854 (480p)</option></select></div>
+        <div><label for="fps">Frame rate</label><select id="fps"><option value="60">60 fps</option><option value="30">30 fps</option></select></div>
+        <div><label for="br">Bitrate, Mbps</label><input id="br" type="number" min="1" max="60" step="0.5" value="16" inputmode="decimal"></div>
+      </div>
+      <p class="note" id="presetNote"></p>
+      <p class="note warn" id="warn" hidden></p>
+      <div class="meta" id="outMeta"></div>
+      <div class="go sticky"><button class="main" id="run" disabled>Convert</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="resBand" hidden><div class="wrap">
+  <div class="glass tabs res-grid">
+    <div>
+      <p class="big metal" id="pct">0%</p>
+      <div class="bar"><i id="barFill"></i></div>
+      <p id="status" style="margin:0">Starting…</p>
+      <div class="go"><button class="ghost" id="cancel">Cancel</button></div>
+      <div id="done" hidden>
+        <div class="meta" id="resMeta"></div>
+        <div class="go">
+          <button class="main" id="save">Download video</button>
+          <button class="ghost" id="again">Convert another</button>
+        </div>
+        <p id="saveMsg" style="margin:10px 0 0"></p>
+      </div>
+    </div>
+    <div id="outPanel" hidden><video id="outVid" controls playsinline></video></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2><span class="metal">What each app</span> <span class="metal-k">keeps</span></h2>
+  <div class="tips">
+    <div class="glass"><h3>TikTok: 1080p 60 fps works</h3><ul>
+      <li>Plays back at up to 1080p and supports 60 fps. Upload 1080×1920, H.264, 12 to 16 Mbps at 60 fps.</li>
+      <li>Turn on Settings and privacy → Content preferences → Allow high-quality uploads. Uploads from tiktok.com on a computer have it on by default.</li>
+      <li>Viewers on slow data or Data Saver still get a lower stream.</li></ul></div>
+    <div class="glass"><h3>WhatsApp: HD means 720p</h3><ul>
+      <li>Sent as a video, HD tops out at 720p (Standard is 480p) and is always re-encoded. No file can stop that.</li>
+      <li>The WhatsApp HD preset hands it a clean 720p file. Tap HD before sending.</li>
+      <li>To keep 1080p 60 fps, send through paperclip → Document. It arrives untouched, but as a file.</li></ul></div>
+    <div class="glass"><h3>Frame rate can't be invented</h3><ul>
+      <li>60 fps only helps if the clip was filmed at 60. A 30 fps source stays at 30 here.</li>
+      <li>Light and a steady camera matter more than any setting: noise and shake eat the bitrate.</li>
+      <li>iPhone HDR clips can look washed out after posting. Turn off HDR video in Camera settings.</li></ul></div>
+  </div>
+</div></section>
+<p class="foot">kompres.it · runs entirely on your device</p>
+<div class="hud" id="hud" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span id="hudText">Downloaded</span></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const PRESETS = [
+  {id:'tiktok', name:'TikTok', sub:'1080p · 60 fps · 16 Mbps', long:1920, fps:60, br:16, note:'Before posting, turn on "Allow high-quality uploads" in TikTok settings.'},
+  {id:'wa-hd', name:'WhatsApp HD', sub:'720p · 60 fps · 6 Mbps', long:1280, fps:60, br:6, note:'WhatsApp re-encodes everything; 720p is its ceiling. Choose HD before sending.'},
+  {id:'wa-doc', name:'WhatsApp Document', sub:'1080p · 60 fps · 10 Mbps', long:1920, fps:60, br:10, note:'Send through paperclip → Document. Quality stays exactly as this file.'},
+  {id:'custom', name:'Custom', sub:'Set your own', long:null}
+];
+let preset = PRESETS[0], file = null, info = null, MB = null, conv = null, outBlob = null, srcURL = null, outURL = null, downloads = null;
+
+const isPhone = /Android|iPhone|iPad|Mobi/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+let wake = null;
+const fmtMB = b => (b/1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB';
+const fmtT = s => { s = Math.round(s); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+const even = n => Math.max(2, Math.round(n/2)*2);
+const cell = (k,v) => { const d=document.createElement('div'); const s=document.createElement('small'); s.textContent=k; const b=document.createElement('strong'); b.textContent=v; d.append(s,b); return d; };
+const fill = (el, rows) => el.replaceChildren(...rows.map(r => cell(r[0], r[1])));
+
+$('presets').innerHTML = PRESETS.map(p => `<button class="preset" data-id="${p.id}" aria-pressed="false"><b>${p.name}</b><small>${p.sub}</small></button>`).join('');
+$('presets').addEventListener('click', e => { const b = e.target.closest('.preset'); if (!b) return; pick(PRESETS.find(p => p.id === b.dataset.id)); });
+
+function pick(p) {
+  preset = p;
+  document.querySelectorAll('.preset').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === p.id));
+  if (p.long) { $('res').value = p.long; $('fps').value = p.fps; $('br').value = p.br; }
+  $('presetNote').textContent = p.note || 'Your own settings. 1080p 60 fps looks good at 12 to 20 Mbps.';
+  try { localStorage.setItem('hdprep-preset', p.id); } catch (e) {}
+  plan();
+}
+['res','fps','br'].forEach(id => $(id).addEventListener('input', () => { if (preset.id !== 'custom') { preset = PRESETS[3]; document.querySelectorAll('.preset').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === 'custom')); $('presetNote').textContent = 'Your own settings.'; } plan(); }));
+
+function target() {
+  const long = +$('res').value, short = Math.round(long * 9 / 16);
+  let w = info ? info.w : 1080, h = info ? info.h : 1920;
+  const L = Math.max(w,h), S = Math.min(w,h);
+  const k = Math.min(1, long / L, short / S);
+  const wantFps = +$('fps').value;
+  const fps = info && info.fps && info.fps < wantFps - 1 ? null : wantFps;
+  return { w: even(w*k), h: even(h*k), fps, shownFps: fps || (info ? Math.round(info.fps) : wantFps), br: Math.max(1, +$('br').value || 8) * 1e6 };
+}
+
+async function plan() {
+  const t = target();
+  const rows = [['Output', t.w + '×' + t.h], ['Frame rate', t.shownFps + ' fps'], ['Bitrate', (t.br/1e6) + ' Mbps']];
+  if (info) rows.push(['Est. size', fmtMB((t.br + 192000) * info.dur / 8)]);
+  fill($('outMeta'), rows);
+  const w = [];
+  if (info && info.fps && info.fps < +$('fps').value - 1) w.push(`Source is ${Math.round(info.fps)} fps, so it stays at ${Math.round(info.fps)}. Repeating frames would not make it smoother.`);
+  if (info && Math.max(info.w,info.h) < +$('res').value) w.push('Source is smaller than the target, so it is not upscaled.');
+  if (info && info.br && t.br > info.br * 1.15) w.push(`Target bitrate is above the source (${(info.br/1e6).toFixed(1)} Mbps). The file grows without gaining detail; consider lowering it.`);
+  if (isPhone && info && (t.br + 192000) * info.dur / 8 > 450 * 1048576) w.push('This output is large for a phone and may run out of memory. Trim the clip or lower the bitrate.');
+  if (MB && info) {
+    const ok = await MB.canEncodeVideo('avc', { width: t.w, height: t.h, bitrate: t.br }).catch(() => false);
+    if (!ok) w.push('This browser cannot encode H.264 at this size. Try Chrome or Edge, or a lower resolution.');
+  }
+  $('warn').hidden = !w.length; $('warn').textContent = w.join(' ');
+  $('run').disabled = !info;
+}
+
+const drop = $('drop');
+drop.addEventListener('click', () => $('file').click());
+drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } });
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('on'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove('on')));
+drop.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
+$('file').addEventListener('change', e => { if (e.target.files[0]) load(e.target.files[0]); });
+$('swap').addEventListener('click', () => $('file').click());
+
+async function lib() {
+  if (!MB) MB = await import('https://cdn.jsdelivr.net/npm/mediabunny@1.62.1/dist/bundles/mediabunny.min.mjs');
+  return MB;
+}
+
+async function load(f) {
+  file = f; info = null;
+  if (srcURL) URL.revokeObjectURL(srcURL);
+  srcURL = URL.createObjectURL(f);
+  $('srcVid').src = srcURL;
+  drop.hidden = true; $('srcBox').hidden = false;
+  fill($('srcMeta'), [['File', f.name.length > 22 ? f.name.slice(0,20) + '…' : f.name], ['Size', fmtMB(f.size)], ['Reading', '…']]);
+  try {
+    const M = await lib();
+    const input = new M.Input({ source: new M.BlobSource(f), formats: M.ALL_FORMATS });
+    const vt = await input.getPrimaryVideoTrack();
+    if (!vt) throw new Error('No video track found in this file.');
+    const dur = await input.computeDuration();
+    const st = await vt.computePacketStats(120);
+    info = { w: vt.displayWidth, h: vt.displayHeight, fps: st.averagePacketRate, br: st.averageBitrate, dur };
+    fill($('srcMeta'), [['Size', fmtMB(f.size)], ['Resolution', info.w + '×' + info.h], ['Frame rate', info.fps.toFixed(info.fps % 1 ? 2 : 0) + ' fps'], ['Bitrate', (info.br/1e6).toFixed(1) + ' Mbps'], ['Length', fmtT(dur)]]);
+    if (!(await vt.canDecode())) { $('warn').hidden = false; $('warn').textContent = 'This browser cannot decode this video format. iPhone HEVC clips need Safari or Chrome on a recent Mac or Windows with HEVC support.'; $('run').disabled = true; return; }
+  } catch (err) {
+    fill($('srcMeta'), [['Size', fmtMB(f.size)], ['Error', 'Could not read']]);
+    $('warn').hidden = false; $('warn').textContent = 'Could not read this file: ' + (err && err.message ? err.message : 'unknown error') + '. If the library failed to load, check your connection and reload.';
+    return;
+  }
+  plan();
+}
+
+$('run').addEventListener('click', run);
+async function run() {
+  const t = target(), M = await lib();
+  $('resBand').hidden = false; $('done').hidden = true; $('outPanel').hidden = true; $('cancel').hidden = false;
+  $('pct').textContent = '0%'; $('barFill').style.width = '0'; $('status').textContent = 'Encoding ' + t.w + '×' + t.h + ' at ' + t.shownFps + ' fps…';
+  $('run').disabled = true; $('resBand').scrollIntoView({ behavior: 'smooth' });
+  const started = performance.now();
+  try { if (navigator.wakeLock) wake = await navigator.wakeLock.request('screen'); } catch (e) { wake = null; }
+  try {
+    const input = new M.Input({ source: new M.BlobSource(file), formats: M.ALL_FORMATS });
+    const output = new M.Output({ format: new M.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new M.BufferTarget() });
+    const video = { codec: 'avc', width: t.w, height: t.h, fit: 'fill', bitrate: t.br, keyFrameInterval: 2, forceTranscode: true };
+    if (t.fps) video.frameRate = t.fps;
+    const at = await input.getPrimaryAudioTrack();
+    const srcAac = at && at.codec === 'aac';
+    const aac = srcAac || await M.canEncodeAudio('aac').catch(() => false);
+    const audio = srcAac ? { codec: 'aac' } : aac ? { codec: 'aac', bitrate: 192000, sampleRate: 48000, forceTranscode: true } : { codec: 'opus', bitrate: 160000, forceTranscode: true };
+    conv = await M.Conversion.init({ input, output, video, audio, tracks: 'primary', showWarnings: false });
+    if (!conv.isValid) throw new Error('Cannot convert: ' + conv.discardedTracks.map(d => d.reason).join(', '));
+    const lostAudio = conv.discardedTracks.some(d => d.track.type === 'audio' && d.reason !== 'discarded_by_user');
+    conv.onProgress = p => {
+      const pc = Math.round(p * 100), el = (performance.now() - started) / 1000;
+      $('pct').textContent = pc + '%'; $('barFill').style.width = pc + '%';
+      if (p > 0.03) $('status').textContent = 'About ' + fmtT(el / p - el) + ' left. Keep this tab open.';
+    };
+    await conv.execute();
+    outBlob = new Blob([output.target.buffer], { type: 'video/mp4' });
+    if (outURL) URL.revokeObjectURL(outURL);
+    outURL = URL.createObjectURL(outBlob);
+    $('outVid').src = outURL; $('outPanel').hidden = false;
+    $('pct').textContent = 'Ready'; $('barFill').style.width = '100%';
+    $('status').textContent = 'Done in ' + fmtT((performance.now() - started) / 1000) + '. Play it ' + (isPhone ? 'below' : 'on the right') + ' to check it.' + (lostAudio ? ' Warning: the sound could not be converted in this browser and was dropped. Use Chrome or Edge on Windows or Mac.' : !aac ? ' Sound is Opus because this browser cannot make AAC; for widest support use Chrome or Edge on Windows or Mac.' : '');
+    const pctSize = Math.round(outBlob.size / file.size * 100);
+    fill($('resMeta'), [['New size', fmtMB(outBlob.size)], ['Of original', pctSize + '%'], ['Output', t.w + '×' + t.h], ['Frame rate', t.shownFps + ' fps']]);
+    $('done').hidden = false; $('cancel').hidden = true; $('saveMsg').textContent = '';
+    $('resBand').scrollIntoView({ behavior: 'smooth' });
+    if (isPhone && window.claude) $('saveMsg').textContent = /iPhone|iPad/.test(navigator.userAgent) ? 'On iPhone, tap Download, then choose Save Video to put it in Photos.' : 'The file goes to your Downloads folder; open it from the Gallery or Files app.';
+  } catch (err) {
+    $('pct').textContent = 'Stopped';
+    $('status').textContent = err && err.name === 'ConversionCanceledError' ? 'Cancelled.' : 'Failed: ' + (err && err.message ? err.message : err);
+    $('cancel').hidden = true;
+  } finally { conv = null; $('run').disabled = !info; if (wake) { wake.release().catch(() => {}); wake = null; } }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && conv) $('status').textContent = 'Paused while the app is in the background. Come back to this screen to continue.'; });
+$('cancel').addEventListener('click', () => { if (conv) conv.cancel(); });
+$('again').addEventListener('click', () => { $('resBand').hidden = true; window.scrollTo({ top: 0, behavior: 'smooth' }); });
+$('save').addEventListener('click', async () => {
+  if (!outBlob) return;
+  const base = (file.name.replace(/\.[^.]+$/, '') || 'video').replace(/[^\w\- ]+/g, '').slice(0, 60) || 'video';
+  const name = base + '-' + preset.id + '.mp4';
+  if (!downloads && window.claude && window.claude.use) { try { downloads = await window.claude.use('downloads'); } catch (e) {} }
+  if (!downloads) {
+    const a = document.createElement('a'); a.href = outURL; a.download = name; document.body.append(a); a.click(); a.remove();
+    $('saveMsg').textContent = window.claude ? 'If nothing downloaded, press and hold the video and choose Download or Save video.' : /iPhone|iPad/.test(navigator.userAgent) ? 'Saved to Files → Downloads. Open it there and tap Share → Save Video to put it in Photos.' : 'Download started. Check your Downloads folder.';
+    return;
+  }
+  try {
+    $('saveMsg').textContent = 'Confirm the download in the prompt.';
+    await downloads.save({ filename: name, data: outBlob });
+    $('saveMsg').textContent = 'Downloaded as ' + name + '.';
+    $('hud').classList.add('show'); setTimeout(() => $('hud').classList.remove('show'), 1600);
+  } catch (e) {
+    const c = e && e.code;
+    $('saveMsg').textContent = c === 'declined' ? 'Not saved. Tap Save again when ready.' : c === 'rate_limited' ? 'A save prompt is already open.' : c === 'host_unavailable' ? 'This app cannot save files. Open the page in a browser on a computer.' : 'Could not save (' + (c || 'error') + ').';
+  }
+});
+
+if (isPhone) document.querySelector('.dz').textContent = 'Tap to choose a video';
+let start = PRESETS[0];
+try { start = PRESETS.find(p => p.id === localStorage.getItem('hdprep-preset')) || start; } catch (e) {}
+pick(start);
+if (!('VideoEncoder' in window)) { $('warn').hidden = false; $('warn').textContent = 'This browser lacks WebCodecs, which this tool needs. Use Chrome, Edge or Safari 17 or later.'; }
+if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
+lib().catch(() => {});
+}
+</script>
+</body>
+</html>
